@@ -104,5 +104,32 @@ document.getElementById('message').addEventListener('keydown',function(e){
 if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage();}
 });
 </script>
+<script>
+const KESIM_API = "https://kesim-ai-api.abdulbositkarimov1989.workers.dev";
+
+const kesimChatForm = document.querySelector("form");
+if (kesimChatForm) {
+  kesimChatForm.addEventListener("submit", async function(e) {
+    e.preventDefault();
+    const input = kesimChatForm.querySelector("input, textarea");
+    if (!input || !input.value.trim()) return;
+
+    const message = input.value.trim();
+    input.value = "";
+
+    try {
+      const response = await fetch(KESIM_API, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({message})
+      });
+      const data = await response.json();
+      alert(data.reply  data.error  "AI javobi kelmadi");
+    } catch (error) {
+      alert("Server bilan aloqa yo‘q. Qayta urinib ko‘ring.");
+    }
+  });
+}
+</script>
 </body>
 </html>
