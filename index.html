@@ -4,132 +4,562 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d18">
 <title>KESIM AI | Intelligent Platform</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090d18;color:#f5f7ff;font-family:Arial,sans-serif}
-.app{display:flex;min-height:100vh}
-.sidebar{width:260px;background:#0d1423;border-right:1px solid #202b40;padding:25px 18px}
-.logo{font-size:27px;font-weight:800;color:#62a8ff;letter-spacing:1px}
+
+:root{
+--bg:#090d18;
+--panel:#101a2b;
+--panel2:#152238;
+--line:#263650;
+--blue:#62a8ff;
+--gold:#e5b94f;
+--text:#f5f7ff;
+--muted:#91a1bb;
+}
+
+body{
+margin:0;
+background:var(--bg);
+color:var(--text);
+font-family:Arial,sans-serif;
+}
+
+button,select,textarea{font:inherit}
+
+.app{
+display:flex;
+min-height:100vh;
+}
+
+.sidebar{
+width:255px;
+flex-shrink:0;
+background:#0d1423;
+border-right:1px solid var(--line);
+padding:25px 18px;
+display:flex;
+flex-direction:column;
+}
+
+.logo{
+font-size:28px;
+font-weight:900;
+letter-spacing:1px;
+color:var(--gold);
+}
+
 .logo span{color:white}
-.tag{font-size:11px;color:#8292ad;margin-top:7px}
-.new{width:100%;margin-top:35px;padding:14px;background:#172943;color:white;border:1px solid #31557e;border-radius:10px;font-size:15px;cursor:pointer}
-.menu{margin-top:35px;color:#9aabc5;font-size:14px;line-height:3}
-.menu div{cursor:pointer}
-.main{flex:1;display:flex;flex-direction:column;min-width:0}
-.top{height:70px;border-bottom:1px solid #202b40;display:flex;align-items:center;justify-content:space-between;padding:0 25px}
+
+.tag{
+font-size:10px;
+letter-spacing:2px;
+color:var(--muted);
+margin-top:7px;
+}
+
+.new{
+width:100%;
+margin-top:35px;
+padding:14px;
+background:var(--panel2);
+color:white;
+border:1px solid #3c587c;
+border-radius:11px;
+cursor:pointer;
+}
+
+.menu{
+margin-top:30px;
+display:grid;
+gap:8px;
+}
+
+.menu button{
+text-align:left;
+padding:13px;
+color:#aab8ce;
+background:transparent;
+border:0;
+border-radius:9px;
+cursor:pointer;
+}
+
+.menu button.active,
+.menu button:hover{
+background:#192b45;
+color:white;
+}
+
+.sidebar-bottom{
+margin-top:auto;
+padding-top:25px;
+font-size:11px;
+color:#72839d;
+}
+
+.main{
+flex:1;
+min-width:0;
+display:flex;
+flex-direction:column;
+}
+
+.top{
+height:70px;
+padding:0 25px;
+border-bottom:1px solid var(--line);
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+}
+
 .top strong{font-size:17px}
-.status{color:#65d6a0;font-size:12px}
-.content{flex:1;width:100%;max-width:850px;margin:auto;padding:35px 22px}
-.welcome{text-align:center;margin:65px 0 35px}
-.welcome h1{font-size:34px;margin-bottom:12px}
-.welcome h1 span{color:#62a8ff}
-.welcome p{color:#94a4bd}
-.chat{min-height:150px}
-.message{padding:15px 18px;margin:12px 0;border-radius:13px;line-height:1.6;background:#131f32;white-space:pre-wrap}
-.user{background:#19375a;margin-left:auto;max-width:85%}
-.ai{max-width:90%;border:1px solid #263750}
-.input-area{display:flex;gap:10px;background:#121d2e;border:1px solid #30435f;border-radius:15px;padding:10px}
-.input-area textarea{flex:1;min-width:0;resize:none;height:48px;background:transparent;border:0;outline:0;color:white;font-size:15px;padding:13px}
-.send{width:52px;border:0;border-radius:11px;background:#327fe0;color:white;font-size:21px;cursor:pointer}
-.note{text-align:center;color:#74849d;font-size:11px;margin-top:14px}
+
+.top strong span{color:var(--gold)}
+
+.status{
+color:#65d6a0;
+font-size:12px;
+white-space:nowrap;
+}
+
+.content{
+width:100%;
+max-width:900px;
+margin:auto;
+padding:25px 22px;
+display:flex;
+flex-direction:column;
+flex:1;
+}
+
+.welcome{
+text-align:center;
+margin:65px 0 35px;
+}
+
+.welcome h1{
+font-size:38px;
+margin:0 0 13px;
+}
+
+.welcome h1 span{color:var(--gold)}
+
+.welcome p{
+color:var(--muted);
+font-size:15px;
+}
+
+.features{
+display:flex;
+justify-content:center;
+gap:10px;
+flex-wrap:wrap;
+margin-top:25px;
+}
+
+.feature{
+padding:10px 14px;
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:10px;
+font-size:12px;
+color:#c2d0e5;
+}
+
+.chat{
+flex:1;
+min-height:100px;
+padding-bottom:20px;
+}
+
+.message{
+padding:15px 18px;
+margin:12px 0;
+border-radius:13px;
+line-height:1.65;
+white-space:pre-wrap;
+overflow-wrap:anywhere;
+}
+
+.user{
+background:#19375a;
+margin-left:auto;
+max-width:85%;
+}
+
+.ai{
+background:var(--panel);
+border:1px solid var(--line);
+max-width:95%;
+}
+
+.ai-label{
+color:var(--gold);
+font-size:11px;
+font-weight:bold;
+margin-bottom:7px;
+}
+
+.typing{
+color:var(--muted);
+font-size:13px;
+}
+
+.input-area{
+display:flex;
+gap:10px;
+background:#121d2e;
+border:1px solid #30435f;
+border-radius:15px;
+padding:10px;
+}
+
+.input-area:focus-within{
+border-color:var(--blue);
+}
+
+.input-area textarea{
+flex:1;
+min-width:0;
+resize:none;
+height:52px;
+max-height:130px;
+background:transparent;
+border:0;
+outline:0;
+color:white;
+font-size:15px;
+padding:15px 10px;
+}
+
+.send{
+width:54px;
+flex-shrink:0;
+border:0;
+border-radius:11px;
+background:var(--gold);
+color:#111827;
+font-size:22px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.send:disabled{
+opacity:.5;
+cursor:wait;
+}
+
+.note{
+text-align:center;
+color:#74849d;
+font-size:11px;
+margin-top:13px;
+}
+
+.language{
+background:#152238;
+color:white;
+border:1px solid #30435f;
+border-radius:8px;
+padding:8px;
+outline:none;
+}
+
 @media(max-width:650px){
-.sidebar{width:75px;padding:20px 9px}
-.logo{font-size:17px;text-align:center}
-.tag,.menu{display:none}
-.new{font-size:20px;padding:12px 3px;margin-top:35px}
-.top{padding:0 15px}
+.sidebar{
+width:65px;
+padding:18px 7px;
+}
+.logo{
+font-size:15px;
+text-align:center;
+}
+.tag,.menu,.sidebar-bottom{display:none}
+.new{
+font-size:20px;
+padding:12px 2px;
+margin-top:30px;
+}
+.top{padding:0 12px}
+.content{padding:15px 12px}
 .welcome{margin-top:55px}
-.welcome h1{font-size:27px}
-.content{padding:20px 13px}
+.welcome h1{font-size:29px}
+.feature{font-size:10px;padding:8px}
+.user{max-width:95%}
+.ai{max-width:100%}
 }
 </style>
 </head>
+
 <body>
+
 <div class="app">
+
 <aside class="sidebar">
+
 <div class="logo">KESIM<span> AI</span></div>
 <div class="tag">INTELLIGENT PLATFORM</div>
-<button class="new" onclick="newChat()">＋ Yangi chat</button>
-<div class="menu">
-<div>✦ AI Assistant</div>
-<div>◈ Business</div>
-<div>▤ CRM</div>
-<div>⚙ ERP</div>
-<div>◉ Settings</div>
+
+<button class="new" onclick="newChat()">＋ <span id="newText">Yangi chat</span></button>
+
+<nav class="menu">
+<button class="active">✦ AI Assistant</button>
+<button>◈ Business</button>
+<button>▤ CRM</button>
+<button>⚙ ERP</button>
+<button>◉ Settings</button>
+</nav>
+
+<div class="sidebar-bottom">
+KESIM AI<br>
+Intelligent Business Ecosystem
 </div>
+
 </aside>
+
 <main class="main">
+
 <header class="top">
-<strong>KESIM AI <span style="color:#62a8ff">/ Chat</span></strong>
-<span class="status">● Online</span>
+<strong>KESIM AI <span>/ Assistant</span></strong>
+
+<div style="display:flex;align-items:center;gap:12px">
+<select class="language" id="language" onchange="changeLanguage()">
+<option value="uz">UZ</option>
+<option value="ru">RU</option>
+<option value="en">EN</option>
+</select>
+<span class="status" id="status">● Online</span>
+</div>
 </header>
+
 <section class="content">
+
 <div class="welcome" id="welcome">
-<h1>Salom! <span>KESIM AI</span></h1>
-<p>Sizga qanday yordam bera olaman?</p>
+<h1 id="welcomeTitle">Salom! <span>KESIM AI</span></h1>
+<p id="welcomeText">Sizga qanday yordam bera olaman?</p>
+
+<div class="features">
+<div class="feature">✦ AI Assistant</div>
+<div class="feature">◈ Business AI</div>
+<div class="feature">▤ Smart CRM</div>
+<div class="feature">⚙ ERP System</div>
 </div>
+</div>
+
 <div class="chat" id="chat"></div>
+
 <div class="input-area">
-<textarea id="message" placeholder="KESIM AI ga xabar yozing..."></textarea>
-<button class="send" onclick="sendMessage()">➤</button>
+<textarea
+id="message"
+placeholder="KESIM AI ga xabar yozing..."
+></textarea>
+
+<button class="send" id="sendButton" onclick="sendMessage()">➤</button>
 </div>
-<div class="note">KESIM AI — Intelligent Business Ecosystem</div>
+
+<div class="note" id="note">
+KESIM AI — Intelligent Business Ecosystem
+</div>
+
 </section>
 </main>
 </div>
+
 <script>
-function sendMessage(){
-const input=document.getElementById('message');
-const value=input.value.trim();
-if(!value)return;
-document.getElementById('welcome').style.display='none';
-const chat=document.getElementById('chat');
-const user=document.createElement('div');
-user.className='message user';
-user.textContent=value;
-chat.appendChild(user);
-input.value='';
-const reply=document.createElement('div');
-reply.className='message ai';
-reply.textContent='Xabaringiz qabul qilindi! KESIM AI hozircha sinov rejimida. Haqiqiy AI javoblarini ulash uchun keyingi bosqichda xavfsiz server va AI API integratsiyasini sozlaymiz.';
-chat.appendChild(reply);
+/* KESIM AI SERVER */
+const KESIM_API =
+"https://kesim-ai-api.abdulbositkarimov1989.workers.dev";
+
+/* TILLAR */
+const translations = {
+uz:{
+newChat:"Yangi chat",
+welcome:"Sizga qanday yordam bera olaman?",
+placeholder:"KESIM AI ga xabar yozing...",
+online:"● Online",
+thinking:"KESIM AI javob tayyorlamoqda...",
+error:"Xatolik yuz berdi. Serverni tekshiring.",
+offline:"Server bilan aloqa yo‘q.",
+empty:"Avval xabar yozing."
+},
+ru:{
+newChat:"Новый чат",
+welcome:"Чем я могу вам помочь?",
+placeholder:"Напишите сообщение KESIM AI...",
+online:"● Онлайн",
+thinking:"KESIM AI готовит ответ...",
+error:"Произошла ошибка. Проверьте сервер.",
+offline:"Нет связи с сервером.",
+empty:"Сначала напишите сообщение."
+},
+en:{
+newChat:"New chat",
+welcome:"How can I help you?",
+placeholder:"Write a message to KESIM AI...",
+online:"● Online",
+thinking:"KESIM AI is preparing a response...",
+error:"An error occurred. Check the server.",
+offline:"Server connection failed.",
+empty:"Please write a message first."
 }
-function newChat(){
-document.getElementById('chat').innerHTML='';
-document.getElementById('welcome').style.display='block';
-document.getElementById('message').value='';
+};
+
+let currentLanguage = "uz";
+let busy = false;
+
+function changeLanguage(){
+currentLanguage =
+document.getElementById("language").value;
+
+const t = translations[currentLanguage];
+
+document.getElementById("newText").textContent =
+t.newChat;
+
+document.getElementById("welcomeText").textContent =
+t.welcome;
+
+document.getElementById("message").placeholder =
+t.placeholder;
+
+document.getElementById("status").textContent =
+t.online;
 }
-document.getElementById('message').addEventListener('keydown',function(e){
-if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage();}
+
+function addMessage(text,type){
+const chat = document.getElementById("chat");
+
+const box = document.createElement("div");
+box.className = "message " + type;
+
+if(type === "ai"){
+const label = document.createElement("div");
+label.className = "ai-label";
+label.textContent = "KESIM AI";
+box.appendChild(label);
+}
+
+const content = document.createElement("div");
+content.textContent = text;
+
+box.appendChild(content);
+chat.appendChild(box);
+
+chat.scrollTop = chat.scrollHeight;
+
+return box;
+}
+
+async function sendMessage(){
+
+if(busy)return;
+
+const input = document.getElementById("message");
+const button = document.getElementById("sendButton");
+
+const value = input.value.trim();
+
+if(!value){
+return;
+}
+
+document.getElementById("welcome").style.display="none";
+
+addMessage(value,"user");
+
+input.value="";
+busy=true;
+button.disabled=true;
+
+const t = translations[currentLanguage];
+
+const loading = addMessage(t.thinking,"ai");
+loading.classList.add("typing");
+
+try{
+
+const languageInstruction = {
+uz:"Javobni o‘zbek tilida yoz.",
+ru:"Отвечай на русском языке.",
+en:"Answer in English."
+}[currentLanguage];
+
+const response = await fetch(KESIM_API,{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+message:languageInstruction + "\n\n" + value,
+language:currentLanguage
+})
 });
-</script>
-<script>
-const KESIM_API = "https://kesim-ai-api.abdulbositkarimov1989.workers.dev";
 
-const kesimChatForm = document.querySelector("form");
-if (kesimChatForm) {
-  kesimChatForm.addEventListener("submit", async function(e) {
-    e.preventDefault();
-    const input = kesimChatForm.querySelector("input, textarea");
-    if (!input || !input.value.trim()) return;
+const data = await response.json();
 
-    const message = input.value.trim();
-    input.value = "";
-
-    try {
-      const response = await fetch(KESIM_API, {
-        method: "POST",
-        headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({message})
-      });
-      const data = await response.json();
-      alert(data.reply  data.error  "AI javobi kelmadi");
-    } catch (error) {
-      alert("Server bilan aloqa yo‘q. Qayta urinib ko‘ring.");
-    }
-  });
+if(!response.ok){
+throw new Error(data.error || t.error);
 }
+
+const answer =
+data.reply ||
+data.response ||
+data.output ||
+data.choices?.[0]?.message?.content;
+
+if(!answer){
+throw new Error(data.error || t.error);
+}
+
+loading.classList.remove("typing");
+loading.lastChild.textContent = answer;
+
+}catch(error){
+
+loading.classList.remove("typing");
+
+loading.lastChild.textContent =
+error.message || t.offline;
+
+console.error("KESIM AI:",error);
+
+}finally{
+
+busy=false;
+button.disabled=false;
+input.focus();
+
+}
+}
+
+function newChat(){
+
+if(busy)return;
+
+document.getElementById("chat").innerHTML="";
+document.getElementById("welcome").style.display="block";
+document.getElementById("message").value="";
+}
+
+document.getElementById("message")
+.addEventListener("keydown",function(e){
+
+if(e.key==="Enter" && !e.shiftKey){
+e.preventDefault();
+sendMessage();
+}
+
+});
+
+changeLanguage();
 </script>
+
 </body>
 </html>
+ 
